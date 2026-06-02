@@ -54,24 +54,20 @@
                 </div>
             </div>
         </div>
+
         <div class="right">
             <div class="box">
-                <div class="box1"><img src="./2/0202A.png" alt="" style="height: 350px; width: 590px;"></div>
+                <div class="box1">
+                    <div class="arrow-left">&lt;</div>
+                    <img id="main-img" src="./2/0202A.png" alt="" style="height: 350px; width: 590px;">
+                    <div class="arrow-right">&gt;</div>
+                </div>
+                
                 <div class="box2">
-                    <div class="box3"><img src="./2/0202A.png" alt="" style="height: 80px; width: 147.5px;">
-                        <p>第30屆倫敦奧運</p>
-                    </div>
-                    <div class="box4"><img src="./2/0202A.png" alt="" style="height: 80px; width: 147.5px;">
-                        <p>許淑淨奪舉重銀牌
-                        </p>
-                    </div>
-                    <div class="box5"><img src="./2/0202A.png" alt="" style="height: 80px; width: 147.5px;">
-                        <p>第26屆深圳世大運
-                        </p>
-                    </div>
-                    <div class="box6"><img src="./2/0202A.png" alt="" style="height: 80px; width: 147.5px;">
-                        <p>第27屆喀山世大運</p>
-                    </div>
+                    <div class="box3"><img src="./2/0202A.png" alt="" style="height: 80px; width: 147.5px;"><p>第30屆倫敦奧運</p></div>
+                    <div class="box4"><img src="./2/0204A.png" alt="" style="height: 80px; width: 147.5px;"><p>許淑淨奪舉重銀牌</p></div>
+                    <div class="box5"><img src="./2/0205A.png" alt="" style="height: 80px; width: 147.5px;"><p>第26屆深圳世大運</p></div>
+                    <div class="box6"><img src="./2/0206.png" alt="" style="height: 80px; width: 147.5px;"><p>第27屆喀山世大運</p></div>
                 </div>
             </div>
         </div>
@@ -81,17 +77,41 @@
     <footer>
         <div>網頁設計與維護:000XXXX </div>
         <div>最近更新日期:2026/05/28</div>
-        
+
     </footer>
 
-
-
-
-
-
-
-
-
+    <script>
+        window.onload = function() {
+            // 1. 設定你真正的圖片路徑清單
+            var images = [
+                "./2/0202A.png",
+                "./2/0204A.png",
+                "./2/0205A.png",
+                "./2/0206.png"
+            ];
+            
+            var currentIndex = 0;
+            var mainImg = document.getElementById('main-img');
+        
+            // 2. 點擊左箭頭
+            document.querySelector('.arrow-left').onclick = function() {
+                currentIndex--;
+                if (currentIndex < 0) {
+                    currentIndex = images.length - 1;
+                }
+                mainImg.src = images[currentIndex];
+            };
+        
+            // 3. 點擊右箭頭
+            document.querySelector('.arrow-right').onclick = function() {
+                currentIndex++;
+                if (currentIndex >= images.length) {
+                    currentIndex = 0;
+                }
+                mainImg.src = images[currentIndex];
+            };
+        };
+        </script>
 
 
 

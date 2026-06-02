@@ -127,38 +127,74 @@ footer {
     font-size: 15px;
 }
 
+/* ==========================================================================
+   右側輪播區全新 CSS (包含左右箭頭與小圖優化)
+   ========================================================================== */
+
+/* 1. 右側外層容器：調整內距，讓 590px 的輪播區完美在右邊區塊置中 */
 .right {
-    padding-left: 130px
+    padding-left: 77px; 
 }
 
 .box {
     height: 460px;
     width: 590px;
     background-color: #000000;
-
-    align-items: center;
-
 }
 
+/* 大圖區：加上 position: relative 讓箭頭可以定位 */
+.box1 {
+    height: 350px;
+    width: 590px;
+    position: relative;
+}
+
+/* 左右箭頭的新設定：直接浮動在大圖左右兩側 */
+.arrow-left, .arrow-right {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%); /* 垂直完美置中 */
+    font-size: 36px;
+    font-weight: bold;
+    color: #FFFFFF;
+    background-color: rgba(0, 0, 0, 0.6); /* 半透明黑底，在白圖上也看得很清楚 */
+    width: 40px;
+    height: 60px;
+    line-height: 55px;
+    text-align: center;
+    cursor: pointer;
+    user-select: none;
+    z-index: 10; /* 確保疊在圖片最上方 */
+    border-radius: 4px;
+    transition: background 0.2s;
+}
+
+/* 左箭頭貼齊左邊、右箭頭貼齊右邊 */
+.arrow-left { left: -39px; }
+.arrow-right { right: -39px; }
+
+.arrow-left:hover, .arrow-right:hover {
+    background-color: rgba(255, 255, 255, 0.8);
+    color: #000000;
+}
+
+/* 下方 4 個小圖區：完全恢復成你最原始的排版設定 */
 .box2 {
     display: flex;
-    justify-content: space-between;
-    
-
+    justify-content: space-between; 
+    width: 590px;
+    margin-top: 5px;
 }
 
-.box3, .box4, .box5, .box6{
+.box3, .box4, .box5, .box6 {
+    width: 147.5px;
     text-align: center;
     overflow: hidden;
 }
 
-
-
-.box3 p,
-.box4 p,
-.box5 p,
-.box6 p{
+.box3 p, .box4 p, .box5 p, .box6 p {
     margin: 0;
     font-size: 15px;
     color: yellow;
+    white-space: nowrap;
 }
